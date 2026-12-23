@@ -1,0 +1,168 @@
+{
+  "trained_at": "2026-12-23T12:29:06+00:00",
+  "seed": 42,
+  "target": "risk_label (0 = non risquée, 1 = risquée)",
+  "n_train": 2169,
+  "n_train_detail": {
+    "generated": 1897,
+    "handwritten_or_real": 272,
+    "hand_weight": 3.0
+  },
+  "n_validation": 310,
+  "threshold_policy": {
+    "approval": "recall >= 0.93, plafond 0.5 (hors-pli train + validation)",
+    "deny": "précision >= 0.998 (hors-pli train + validation)"
+  },
+  "models": {
+    "logistic_regression": {
+      "file": "logistic_regression.joblib",
+      "sha256_8": "e7a9fbf9",
+      "best_params": {
+        "C": 10.0,
+        "penalty": "l2"
+      },
+      "grid": [
+        {
+          "params": {
+            "C": 0.1,
+            "penalty": "l1"
+          },
+          "cv_ap": 0.966,
+          "train_ap": 0.9763
+        },
+        {
+          "params": {
+            "C": 0.1,
+            "penalty": "l2"
+          },
+          "cv_ap": 0.9698,
+          "train_ap": 0.993
+        },
+        {
+          "params": {
+            "C": 0.3,
+            "penalty": "l1"
+          },
+          "cv_ap": 0.9685,
+          "train_ap": 0.9802
+        },
+        {
+          "params": {
+            "C": 0.3,
+            "penalty": "l2"
+          },
+          "cv_ap": 0.9727,
+          "train_ap": 0.9986
+        },
+        {
+          "params": {
+            "C": 1.0,
+            "penalty": "l1"
+          },
+          "cv_ap": 0.9699,
+          "train_ap": 0.9979
+        },
+        {
+          "params": {
+            "C": 1.0,
+            "penalty": "l2"
+          },
+          "cv_ap": 0.9754,
+          "train_ap": 1.0
+        },
+        {
+          "params": {
+            "C": 3.0,
+            "penalty": "l1"
+          },
+          "cv_ap": 0.9742,
+          "train_ap": 1.0
+        },
+        {
+          "params": {
+            "C": 3.0,
+            "penalty": "l2"
+          },
+          "cv_ap": 0.977,
+          "train_ap": 1.0
+        },
+        {
+          "params": {
+            "C": 10.0,
+            "penalty": "l1"
+          },
+          "cv_ap": 0.9741,
+          "train_ap": 1.0
+        },
+        {
+          "params": {
+            "C": 10.0,
+            "penalty": "l2"
+          },
+          "cv_ap": 0.9779,
+          "train_ap": 1.0
+        }
+      ],
+      "cv": {
+        "train_average_precision": 1.0,
+        "cv_average_precision": 0.9779,
+        "diagnostic": "généralisation correcte (écart train - CV = 0.02)"
+      },
+      "learning_curve": {
+        "sizes": [
+          347,
+          694,
+          1041,
+          1388,
+          1735
+        ],
+        "train": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "cv": [
+          0.9627,
+          0.9676,
+          0.9731,
+          0.9761,
+          0.9779
+        ]
+      },
+      "thresholds": {
+        "approval": 0.3543,
+        "deny": 0.9929
+      },
+      "train_at_threshold": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f2": 1.0,
+        "average_precision": 1.0
+      },
+      "validation": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "f2": 1.0,
+        "average_precision": 1.0
+      },
+      "oof_plus_validation": {
+        "average_precision": 0.9814,
+        "recall": 0.9315,
+        "false_positive_rate": 0.0452,
+        "handwritten": {
+          "recall": 0.8214,
+          "false_positive_rate": 0.1117
+        }
+      },
+      "train_seconds": 29.4
+    }
+  },
+  "selection_rule": "modèle unique : Logistic Regression",
+  "selected": "logistic_regression"
+}

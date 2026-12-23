@@ -1,0 +1,34 @@
+services:
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - modeles:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      retries: 20
+
+  modele:
+    image: ollama/ollama
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "llama3.2"]
+
+  agentguard:
+    build: .
+    depends_on:
+      modele:
+        condition: service_completed_successfully
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - etat:/etat
+
+volumes:
+  modeles:
+  etat:

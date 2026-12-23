@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.db
+.env
+data/users.json
+data/journal/
+_anciens_fichiers/
