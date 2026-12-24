@@ -136,7 +136,7 @@ Chaque action, même refusée, donne une ligne dans le journal : action, origine
 | `agentguard/` | agent, règles, modèle de risque, API, interface |
 | `scripts/` | préparation des données, entraînement, évaluation, tickets de démonstration |
 | `tests/` | 178 tests |
-| `data/` | données, décrites dans [DATASET.md](DATASET.md) |
+| `data/` | données, décrites |
 | `models/`, `reports/` | modèle entraîné, rapports et mesures |
 | `docs/` | conception et captures |
 
